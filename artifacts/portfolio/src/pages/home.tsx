@@ -1,5 +1,8 @@
 import React, { useEffect, useState, useRef } from "react";
 import profilePhoto from "@assets/464085750_893463829420173_1626958450161354801_n_1777614015662.jpg";
+import projectShopUI from "@assets/project_shopui.png";
+import projectDashboard from "@assets/project_dashboard.png";
+import projectFolioFlow from "@assets/project_folioflow.png";
 import { motion, useScroll, useTransform, useSpring, AnimatePresence } from "framer-motion";
 import { SiTypescript, SiReact, SiNodedotjs, SiPostgresql, SiGraphql, SiNextdotjs, SiTailwindcss, SiCss, SiHtml5, SiGit, SiJavascript, SiFigma } from "react-icons/si";
 import { Github, Linkedin, Twitter, ArrowRight, ExternalLink, ChevronDown, Terminal } from "lucide-react";
@@ -276,18 +279,21 @@ const Projects = () => {
       title: "ShopUI Kit",
       description: "A fully accessible, customizable React component library built for e-commerce. Includes 30+ production-ready components, dark mode support, and Storybook docs. Used by 5+ client projects in production.",
       tech: ["React", "TypeScript", "Tailwind CSS", "Storybook"],
+      image: projectShopUI,
       link: "#"
     },
     {
       title: "Pulse Dashboard",
       description: "A real-time analytics dashboard for content creators. Features interactive charts, filterable data tables, and a fully responsive layout. Achieved 98/100 Lighthouse performance score.",
       tech: ["Next.js", "Recharts", "Framer Motion", "TypeScript"],
+      image: projectDashboard,
       link: "#"
     },
     {
       title: "FolioFlow",
       description: "A drag-and-drop portfolio builder for photographers and designers. Built with a custom canvas renderer and smooth multi-step form wizard. Users can export their portfolio as a static site.",
       tech: ["React", "CSS Grid", "React Hook Form", "Zod"],
+      image: projectFolioFlow,
       link: "#"
     }
   ];
@@ -308,9 +314,14 @@ const Projects = () => {
             >
               <div className="w-full md:w-3/5 group relative">
                 <div className="absolute inset-0 bg-primary/20 translate-x-4 translate-y-4 rounded-lg transition-transform group-hover:translate-x-2 group-hover:translate-y-2" />
-                <div className="relative aspect-video md:aspect-[4/3] bg-card border border-border rounded-lg overflow-hidden flex items-center justify-center">
-                  <div className="absolute inset-0 bg-gradient-to-br from-border/10 to-transparent" />
-                  <span className="font-mono text-muted-foreground/30 text-8xl font-bold">{i + 1}</span>
+                <div className="relative aspect-video bg-card border border-border rounded-lg overflow-hidden">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    data-testid={`img-project-${i}`}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
                 </div>
               </div>
               

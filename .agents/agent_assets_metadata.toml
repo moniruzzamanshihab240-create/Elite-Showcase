@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "mKsgF3JY0op6cJ9gncwJl"
+uri = "file://attached_assets/project_shopui.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "A9e7-RxTqRX8twcmmevUU"
+uri = "file://attached_assets/project_dashboard.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "QJS7ngoy9f4ELIly9ItTQ"
+uri = "file://attached_assets/project_folioflow.png"
+type = "image"
+title = "generated_image"
