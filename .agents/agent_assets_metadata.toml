@@ -18,3 +18,21 @@ id = "QJS7ngoy9f4ELIly9ItTQ"
 uri = "file://attached_assets/project_folioflow.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "NcCjCkVz6TXkbJM9GHr1l"
+uri = "file://attached_assets/project_photoshop.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "VDwo29LajsGYdxOHipo2x"
+uri = "file://attached_assets/project_canva.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "YZAUP-5SRhWeCjd6BJ28K"
+uri = "file://attached_assets/project_video.png"
+type = "image"
+title = "generated_image"

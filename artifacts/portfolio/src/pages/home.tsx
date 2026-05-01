@@ -1,12 +1,12 @@
 import React, { useEffect, useState, useRef } from "react";
 import profilePhoto from "@assets/464085750_893463829420173_1626958450161354801_n_1777614015662.jpg";
 import heroPhoto from "@assets/shihab2_1777614403149.jpg";
-import projectShopUI from "@assets/project_shopui.png";
-import projectDashboard from "@assets/project_dashboard.png";
-import projectFolioFlow from "@assets/project_folioflow.png";
+import projectPhotoshop from "@assets/project_photoshop.png";
+import projectCanva from "@assets/project_canva.png";
+import projectVideo from "@assets/project_video.png";
 import { motion, useScroll, useTransform, useSpring, AnimatePresence } from "framer-motion";
-import { SiTypescript, SiReact, SiNodedotjs, SiPostgresql, SiGraphql, SiNextdotjs, SiTailwindcss, SiCss, SiHtml5, SiGit, SiJavascript, SiFigma, SiFacebook, SiWhatsapp } from "react-icons/si";
-import { ArrowRight, ExternalLink, ChevronDown, Terminal, Mail, Send } from "lucide-react";
+import { SiTypescript, SiReact, SiTailwindcss, SiCss, SiHtml5, SiGit, SiJavascript, SiFigma, SiFacebook, SiWhatsapp, SiCanva } from "react-icons/si";
+import { ArrowRight, ExternalLink, ChevronDown, Terminal, Mail, Send, Layers, Video, Image } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Cursor = () => {
@@ -317,24 +317,24 @@ const Experience = () => {
 const Projects = () => {
   const projects = [
     {
-      title: "ShopUI Kit",
-      description: "A fully accessible, customizable React component library built for e-commerce. Includes 30+ production-ready components, dark mode support, and Storybook docs. Used by 5+ client projects in production.",
-      tech: ["React", "TypeScript", "Tailwind CSS", "Storybook"],
-      image: projectShopUI,
+      title: "Photoshop Design Works",
+      description: "A collection of professional graphic design projects crafted in Adobe Photoshop — including brand identity packages, social media graphics, event posters, and promotional banners for local and international clients.",
+      tech: ["Photoshop", "Photo Manipulation", "Brand Identity", "Print Design"],
+      image: projectPhotoshop,
       link: "#"
     },
     {
-      title: "Pulse Dashboard",
-      description: "A real-time analytics dashboard for content creators. Features interactive charts, filterable data tables, and a fully responsive layout. Achieved 98/100 Lighthouse performance score.",
-      tech: ["Next.js", "Recharts", "Framer Motion", "TypeScript"],
-      image: projectDashboard,
+      title: "Canva Creative Suite",
+      description: "High-impact visual content designed using Canva — spanning Instagram reels covers, YouTube thumbnails, pitch decks, business card designs, and entire brand kits for small businesses and content creators.",
+      tech: ["Canva", "Social Media", "Presentation Design", "Brand Kits"],
+      image: projectCanva,
       link: "#"
     },
     {
-      title: "FolioFlow",
-      description: "A drag-and-drop portfolio builder for photographers and designers. Built with a custom canvas renderer and smooth multi-step form wizard. Users can export their portfolio as a static site.",
-      tech: ["React", "CSS Grid", "React Hook Form", "Zod"],
-      image: projectFolioFlow,
+      title: "Video Editing — CapCut",
+      description: "Dynamic short-form and long-form video edits produced with CapCut — featuring smooth transitions, color grading, motion text, subtitles, and engaging reels for brands and personal content creators.",
+      tech: ["CapCut", "Color Grading", "Motion Graphics", "Short-form Video"],
+      image: projectVideo,
       link: "#"
     }
   ];
@@ -395,18 +395,18 @@ const Projects = () => {
 
 const Skills = () => {
   const skills = [
+    { name: "Photoshop", icon: Layers },
+    { name: "Canva", icon: SiCanva },
+    { name: "CapCut", icon: Video },
+    { name: "Figma", icon: SiFigma },
+    { name: "Photo Edit", icon: Image },
     { name: "HTML5", icon: SiHtml5 },
     { name: "CSS3", icon: SiCss },
     { name: "JavaScript", icon: SiJavascript },
-    { name: "TypeScript", icon: SiTypescript },
     { name: "React", icon: SiReact },
-    { name: "Next.js", icon: SiNextdotjs },
     { name: "Tailwind CSS", icon: SiTailwindcss },
-    { name: "Node.js", icon: SiNodedotjs },
-    { name: "GraphQL", icon: SiGraphql },
-    { name: "Figma", icon: SiFigma },
     { name: "Git", icon: SiGit },
-    { name: "PostgreSQL", icon: SiPostgresql },
+    { name: "TypeScript", icon: SiTypescript },
   ];
 
   return (
@@ -465,13 +465,13 @@ const Contact = () => {
             </p>
 
             <div className="space-y-5">
-              <a href="mailto:shihab@example.com" className="flex items-center gap-4 group" data-testid="link-email-contact">
+              <a href="mailto:moniruzzamanshihab240@gmail.com" className="flex items-center gap-4 group" data-testid="link-email-contact">
                 <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                   <Mail className="w-4 h-4 text-primary" />
                 </div>
                 <div>
                   <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">Email</p>
-                  <p className="text-foreground text-sm group-hover:text-primary transition-colors">shihab@example.com</p>
+                  <p className="text-foreground text-sm group-hover:text-primary transition-colors">moniruzzamanshihab240@gmail.com</p>
                 </div>
               </a>
 
