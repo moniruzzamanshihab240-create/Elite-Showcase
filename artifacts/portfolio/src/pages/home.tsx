@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { motion, useScroll, useTransform, useSpring, AnimatePresence } from "framer-motion";
-import { SiTypescript, SiReact, SiNodedotjs, SiPython, SiGo, SiPostgresql, SiDocker, SiGraphql, SiNextdotjs, SiRust } from "react-icons/si";
-import { Github, Linkedin, Twitter, Mail, ArrowRight, ExternalLink, ChevronDown, Terminal, Cloud } from "lucide-react";
+import { SiTypescript, SiReact, SiNodedotjs, SiPostgresql, SiGraphql, SiNextdotjs, SiTailwindcss, SiCss, SiHtml5, SiGit, SiJavascript, SiFigma } from "react-icons/si";
+import { Github, Linkedin, Twitter, ArrowRight, ExternalLink, ChevronDown, Terminal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Cursor = () => {
@@ -100,7 +100,7 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="text-5xl md:text-7xl lg:text-8xl font-light tracking-tighter mb-6"
         >
-          Alex Chen<span className="text-primary">.</span>
+          Shihab Ahmed<span className="text-primary">.</span>
         </motion.h1>
 
         <motion.p 
@@ -109,7 +109,7 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.6 }}
           className="text-xl md:text-3xl text-muted-foreground font-light max-w-2xl leading-relaxed mb-10"
         >
-          Full-Stack Engineer & Creative Technologist crafting precise, human-centric digital experiences.
+          Frontend Web Developer crafting precise, human-centric digital experiences with clean code and intuitive interfaces.
         </motion.p>
 
         <motion.div 
@@ -160,20 +160,20 @@ const About = () => {
             className="space-y-6 text-lg text-muted-foreground font-light leading-relaxed"
           >
             <p>
-              I build robust backend systems that power refined, cinematic frontends. Based in San Francisco, I've spent the last 7+ years bridging the gap between rigorous engineering and intentional design.
+              I'm a Frontend Web Developer passionate about building beautiful, responsive, and user-friendly interfaces. I focus on writing clean, maintainable code that creates seamless digital experiences.
             </p>
             <p>
-              My approach treats code not just as logic, but as a medium for crafting experiences. Whether optimizing complex database queries or micro-interactions, the goal remains the same: profound simplicity.
+              I thrive at the intersection of design and development — translating ideas into pixel-perfect UIs with a strong emphasis on performance, accessibility, and thoughtful interaction design.
             </p>
             <div className="pt-4 flex items-center gap-4">
               <div className="flex flex-col">
-                <span className="text-4xl text-foreground font-light">7+</span>
+                <span className="text-4xl text-foreground font-light">3+</span>
                 <span className="font-mono text-xs text-primary uppercase tracking-wider mt-1">Years Exp</span>
               </div>
               <div className="w-px h-12 bg-border mx-4" />
               <div className="flex flex-col">
-                <span className="text-4xl text-foreground font-light">SF</span>
-                <span className="font-mono text-xs text-primary uppercase tracking-wider mt-1">Location</span>
+                <span className="text-4xl text-foreground font-light">Web</span>
+                <span className="font-mono text-xs text-primary uppercase tracking-wider mt-1">Focused</span>
               </div>
             </div>
           </motion.div>
@@ -189,8 +189,8 @@ const About = () => {
               <Terminal className="w-6 h-6 text-muted-foreground mb-6" />
               <div className="font-mono text-sm space-y-3">
                 <p><span className="text-primary">const</span> <span className="text-foreground">developer</span> = {'{'}</p>
-                <p className="pl-4">name: <span className="text-green-400">'Alex Chen'</span>,</p>
-                <p className="pl-4">focus: [<span className="text-green-400">'Architecture'</span>, <span className="text-green-400">'UX'</span>, <span className="text-green-400">'Performance'</span>],</p>
+                <p className="pl-4">name: <span className="text-green-400">'Shihab Ahmed'</span>,</p>
+                <p className="pl-4">focus: [<span className="text-green-400">'React'</span>, <span className="text-green-400">'UI/UX'</span>, <span className="text-green-400">'Performance'</span>],</p>
                 <p className="pl-4">coffee: <span className="text-primary">true</span>,</p>
                 <p className="pl-4">status: <span className="text-green-400">'Building'</span></p>
                 <p>{'};'}</p>
@@ -206,22 +206,22 @@ const About = () => {
 const Experience = () => {
   const experiences = [
     {
-      company: "Nexus",
-      role: "Staff Engineer",
-      period: "2021 — Present",
-      description: "Led architecture for a real-time collaborative canvas scaling to 1M+ MAU. Migrated monolith to Go microservices, reducing latency by 40%. Mentored team of 6 engineers.",
+      company: "CreativeFlow Agency",
+      role: "Frontend Developer",
+      period: "2023 — Present",
+      description: "Building responsive, accessible web applications for clients across e-commerce, fintech, and SaaS. Led the migration of a legacy codebase to React + TypeScript, reducing bundle size by 35% and improving Lighthouse scores across the board.",
     },
     {
-      company: "Aether Labs",
-      role: "Senior Full-Stack Developer",
-      period: "2018 — 2021",
-      description: "Architected a multi-tenant SaaS platform using React, Node.js, and PostgreSQL. Implemented complex data visualization pipelines and an automated CI/CD workflow.",
+      company: "DevStudio BD",
+      role: "Junior Frontend Developer",
+      period: "2022 — 2023",
+      description: "Developed pixel-perfect UI components from Figma designs using React and Tailwind CSS. Collaborated closely with designers and backend engineers to deliver polished user interfaces for 10+ client projects.",
     },
     {
-      company: "Vertex",
-      role: "Software Engineer",
-      period: "2016 — 2018",
-      description: "Developed core features for internal CRM tools. Championed the adoption of TypeScript across the frontend codebase.",
+      company: "Freelance",
+      role: "Web Developer",
+      period: "2021 — 2022",
+      description: "Designed and developed personal websites, landing pages, and portfolios for small businesses and individuals. Sharpened skills in responsive design, CSS animations, and JavaScript.",
     }
   ];
 
@@ -268,21 +268,21 @@ const Experience = () => {
 const Projects = () => {
   const projects = [
     {
-      title: "Chroma",
-      description: "A generative color system for UI designers. Built with a Rust-based Wasm core for real-time color space calculations, wrapped in a meticulously crafted React interface.",
-      tech: ["React", "Rust", "Wasm", "Framer Motion"],
+      title: "ShopUI Kit",
+      description: "A fully accessible, customizable React component library built for e-commerce. Includes 30+ production-ready components, dark mode support, and Storybook docs. Used by 5+ client projects in production.",
+      tech: ["React", "TypeScript", "Tailwind CSS", "Storybook"],
       link: "#"
     },
     {
-      title: "Lumina Data",
-      description: "Enterprise analytics dashboard focused on sub-second queries over massive datasets. Implemented custom WebGL charts for rendering millions of data points smoothly.",
-      tech: ["TypeScript", "Go", "PostgreSQL", "WebGL"],
+      title: "Pulse Dashboard",
+      description: "A real-time analytics dashboard for content creators. Features interactive charts, filterable data tables, and a fully responsive layout. Achieved 98/100 Lighthouse performance score.",
+      tech: ["Next.js", "Recharts", "Framer Motion", "TypeScript"],
       link: "#"
     },
     {
-      title: "Sequence",
-      description: "Minimalist task orchestrator with an offline-first architecture. Uses CRDTs for seamless multi-device sync without conflict resolution headaches.",
-      tech: ["Next.js", "GraphQL", "IndexedDB", "Node.js"],
+      title: "FolioFlow",
+      description: "A drag-and-drop portfolio builder for photographers and designers. Built with a custom canvas renderer and smooth multi-step form wizard. Users can export their portfolio as a static site.",
+      tech: ["React", "CSS Grid", "React Hook Form", "Zod"],
       link: "#"
     }
   ];
@@ -338,17 +338,18 @@ const Projects = () => {
 
 const Skills = () => {
   const skills = [
+    { name: "HTML5", icon: SiHtml5 },
+    { name: "CSS3", icon: SiCss },
+    { name: "JavaScript", icon: SiJavascript },
     { name: "TypeScript", icon: SiTypescript },
     { name: "React", icon: SiReact },
-    { name: "Node.js", icon: SiNodedotjs },
-    { name: "Python", icon: SiPython },
-    { name: "Go", icon: SiGo },
-    { name: "PostgreSQL", icon: SiPostgresql },
-    { name: "AWS", icon: Cloud },
-    { name: "Docker", icon: SiDocker },
-    { name: "GraphQL", icon: SiGraphql },
     { name: "Next.js", icon: SiNextdotjs },
-    { name: "Rust", icon: SiRust },
+    { name: "Tailwind CSS", icon: SiTailwindcss },
+    { name: "Node.js", icon: SiNodedotjs },
+    { name: "GraphQL", icon: SiGraphql },
+    { name: "Figma", icon: SiFigma },
+    { name: "Git", icon: SiGit },
+    { name: "PostgreSQL", icon: SiPostgresql },
   ];
 
   return (
@@ -392,7 +393,7 @@ const Contact = () => {
             Whether you have a question, a project proposition, or just want to say hi, I'll try my best to get back to you. My inbox is always open.
           </p>
           <Button size="lg" className="h-14 px-8 text-base font-mono uppercase tracking-wider rounded-none relative overflow-hidden group" asChild data-testid="button-contact">
-            <a href="mailto:alex@example.com">
+            <a href="mailto:shihab@example.com">
               <span className="relative z-10">Say Hello</span>
               <div className="absolute inset-0 bg-primary/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
             </a>
@@ -407,7 +408,7 @@ const Footer = () => (
   <footer className="py-8 border-t border-border">
     <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
       <p className="font-mono text-xs text-muted-foreground">
-        Designed & Built by Alex Chen © {new Date().getFullYear()}
+        Designed & Built by Shihab Ahmed © {new Date().getFullYear()}
       </p>
       <div className="flex items-center gap-6">
         <a href="#" className="text-muted-foreground hover:text-primary transition-colors" aria-label="GitHub"><Github className="w-5 h-5" /></a>
@@ -437,7 +438,7 @@ export default function Home() {
       
       <nav className="fixed top-0 left-0 right-0 z-40 backdrop-blur-md bg-background/80 border-b border-border/50">
         <div className="container mx-auto px-6 h-20 flex items-center justify-between">
-          <div className="font-mono text-xl font-bold tracking-tighter">A<span className="text-primary">.</span>C</div>
+          <div className="font-mono text-xl font-bold tracking-tighter">S<span className="text-primary">.</span>A</div>
           <div className="hidden md:flex items-center gap-8 font-mono text-sm">
             <a href="#about" className="hover:text-primary transition-colors">01. About</a>
             <a href="#experience" className="hover:text-primary transition-colors">02. Experience</a>
