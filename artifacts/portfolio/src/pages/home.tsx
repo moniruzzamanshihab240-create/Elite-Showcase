@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
+import profilePhoto from "@assets/464085750_893463829420173_1626958450161354801_n_1777614015662.jpg";
 import { motion, useScroll, useTransform, useSpring, AnimatePresence } from "framer-motion";
 import { SiTypescript, SiReact, SiNodedotjs, SiPostgresql, SiGraphql, SiNextdotjs, SiTailwindcss, SiCss, SiHtml5, SiGit, SiJavascript, SiFigma } from "react-icons/si";
 import { Github, Linkedin, Twitter, ArrowRight, ExternalLink, ChevronDown, Terminal } from "lucide-react";
@@ -182,18 +183,22 @@ const About = () => {
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-100px" }}
-            className="relative"
+            className="relative flex justify-center"
           >
-            <div className="aspect-square bg-muted rounded-full opacity-10 absolute inset-0 blur-3xl" />
-            <div className="relative border border-border bg-card/50 backdrop-blur-sm p-8 rounded-2xl">
-              <Terminal className="w-6 h-6 text-muted-foreground mb-6" />
-              <div className="font-mono text-sm space-y-3">
-                <p><span className="text-primary">const</span> <span className="text-foreground">developer</span> = {'{'}</p>
-                <p className="pl-4">name: <span className="text-green-400">'Shihab Ahmed'</span>,</p>
-                <p className="pl-4">focus: [<span className="text-green-400">'React'</span>, <span className="text-green-400">'UI/UX'</span>, <span className="text-green-400">'Performance'</span>],</p>
-                <p className="pl-4">coffee: <span className="text-primary">true</span>,</p>
-                <p className="pl-4">status: <span className="text-green-400">'Building'</span></p>
-                <p>{'};'}</p>
+            <div className="absolute inset-0 bg-primary/10 rounded-full blur-3xl opacity-40" />
+            <div className="relative">
+              <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-primary/40 via-transparent to-primary/10 blur-sm" />
+              <div className="relative w-72 h-80 md:w-80 md:h-96 rounded-2xl overflow-hidden border border-primary/20">
+                <img
+                  src={profilePhoto}
+                  alt="Shihab Ahmed"
+                  className="w-full h-full object-cover object-top"
+                  data-testid="img-profile"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+              </div>
+              <div className="absolute -bottom-4 -right-4 bg-card border border-border rounded-xl px-4 py-3 backdrop-blur-sm">
+                <span className="font-mono text-xs text-primary">Available for work</span>
               </div>
             </div>
           </motion.div>
