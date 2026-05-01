@@ -1,11 +1,12 @@
 import React, { useEffect, useState, useRef } from "react";
 import profilePhoto from "@assets/464085750_893463829420173_1626958450161354801_n_1777614015662.jpg";
+import heroPhoto from "@assets/shihab2_1777614403149.jpg";
 import projectShopUI from "@assets/project_shopui.png";
 import projectDashboard from "@assets/project_dashboard.png";
 import projectFolioFlow from "@assets/project_folioflow.png";
 import { motion, useScroll, useTransform, useSpring, AnimatePresence } from "framer-motion";
-import { SiTypescript, SiReact, SiNodedotjs, SiPostgresql, SiGraphql, SiNextdotjs, SiTailwindcss, SiCss, SiHtml5, SiGit, SiJavascript, SiFigma } from "react-icons/si";
-import { Github, Linkedin, Twitter, ArrowRight, ExternalLink, ChevronDown, Terminal } from "lucide-react";
+import { SiTypescript, SiReact, SiNodedotjs, SiPostgresql, SiGraphql, SiNextdotjs, SiTailwindcss, SiCss, SiHtml5, SiGit, SiJavascript, SiFigma, SiFacebook, SiWhatsapp } from "react-icons/si";
+import { ArrowRight, ExternalLink, ChevronDown, Terminal, Mail, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Cursor = () => {
@@ -86,49 +87,89 @@ const Hero = () => {
       
       <motion.div 
         style={{ y: y1, opacity }}
-        className="container mx-auto px-6 z-10 flex flex-col items-start"
+        className="container mx-auto px-6 z-10 flex flex-col md:flex-row items-center justify-between gap-12 md:gap-8 pt-20"
       >
+        {/* Text side */}
+        <div className="flex flex-col items-start flex-1">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="flex items-center gap-3 mb-6"
+          >
+            <Terminal className="w-5 h-5 text-primary" />
+            <span className="font-mono text-primary tracking-wider uppercase text-sm">System initialized</span>
+          </motion.div>
+
+          <motion.h1 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="text-5xl md:text-6xl lg:text-7xl font-light tracking-tighter mb-6"
+          >
+            Shihab Ahmed<span className="text-primary">.</span>
+          </motion.h1>
+
+          <motion.p 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="text-lg md:text-2xl text-muted-foreground font-light max-w-lg leading-relaxed mb-10"
+          >
+            Frontend Web Developer crafting precise, human-centric digital experiences with clean code and intuitive interfaces.
+          </motion.p>
+
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="flex items-center gap-8"
+          >
+            <a href="#projects" className="group flex items-center gap-3 text-sm font-mono hover:text-primary transition-colors" data-testid="link-view-work">
+              <span className="relative">
+                View Work
+                <span className="absolute -bottom-1 left-0 w-0 h-px bg-primary transition-all group-hover:w-full"></span>
+              </span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </a>
+            <div className="flex items-center gap-4">
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Facebook" data-testid="link-facebook-hero">
+                <SiFacebook className="w-5 h-5" />
+              </a>
+              <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="WhatsApp" data-testid="link-whatsapp-hero">
+                <SiWhatsapp className="w-5 h-5" />
+              </a>
+              <a href="#contact" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Email" data-testid="link-email-hero">
+                <Mail className="w-5 h-5" />
+              </a>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Photo side */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="flex items-center gap-3 mb-6"
+          initial={{ opacity: 0, scale: 0.9, x: 40 }}
+          animate={{ opacity: 1, scale: 1, x: 0 }}
+          transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
+          className="relative flex-shrink-0"
         >
-          <Terminal className="w-5 h-5 text-primary" />
-          <span className="font-mono text-primary tracking-wider uppercase text-sm">System initialized</span>
-        </motion.div>
-
-        <motion.h1 
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-5xl md:text-7xl lg:text-8xl font-light tracking-tighter mb-6"
-        >
-          Shihab Ahmed<span className="text-primary">.</span>
-        </motion.h1>
-
-        <motion.p 
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="text-xl md:text-3xl text-muted-foreground font-light max-w-2xl leading-relaxed mb-10"
-        >
-          Frontend Web Developer crafting precise, human-centric digital experiences with clean code and intuitive interfaces.
-        </motion.p>
-
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="flex items-center gap-6"
-        >
-          <a href="#projects" className="group flex items-center gap-3 text-sm font-mono hover:text-primary transition-colors" data-testid="link-view-work">
-            <span className="relative">
-              View Work
-              <span className="absolute -bottom-1 left-0 w-0 h-px bg-primary transition-all group-hover:w-full"></span>
-            </span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </a>
+          <div className="absolute -inset-2 rounded-3xl bg-gradient-to-br from-primary/30 via-primary/10 to-transparent blur-xl" />
+          <div className="relative w-64 h-80 md:w-80 md:h-[420px] rounded-3xl overflow-hidden border border-primary/20">
+            <img
+              src={heroPhoto}
+              alt="Shihab Ahmed"
+              className="w-full h-full object-cover object-center"
+              data-testid="img-hero"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent" />
+          </div>
+          <motion.div
+            animate={{ y: [0, -8, 0] }}
+            transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+            className="absolute -bottom-5 -left-5 bg-card border border-border rounded-xl px-4 py-3 backdrop-blur-sm"
+          >
+            <span className="font-mono text-xs text-primary">Frontend Developer</span>
+          </motion.div>
         </motion.div>
       </motion.div>
 
@@ -395,26 +436,134 @@ const Skills = () => {
 };
 
 const Contact = () => {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [sent, setSent] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSent(true);
+    setTimeout(() => setSent(false), 4000);
+    setForm({ name: "", email: "", message: "" });
+  };
+
   return (
     <section id="contact" className="py-32 relative">
-      <div className="container mx-auto px-6 max-w-3xl text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <span className="font-mono text-sm text-primary mb-4 block">05. What's Next?</span>
-          <h2 className="text-4xl md:text-6xl font-light text-foreground mb-8">Get In Touch</h2>
-          <p className="text-lg text-muted-foreground font-light mb-12 max-w-xl mx-auto">
-            Whether you have a question, a project proposition, or just want to say hi, I'll try my best to get back to you. My inbox is always open.
-          </p>
-          <Button size="lg" className="h-14 px-8 text-base font-mono uppercase tracking-wider rounded-none relative overflow-hidden group" asChild data-testid="button-contact">
-            <a href="mailto:shihab@example.com">
-              <span className="relative z-10">Say Hello</span>
-              <div className="absolute inset-0 bg-primary/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
-            </a>
-          </Button>
-        </motion.div>
+      <div className="absolute inset-0 bg-primary/3 skew-y-2 transform origin-top-right z-0" />
+      <div className="container mx-auto px-6 max-w-5xl relative z-10">
+        <SectionHeading index="05.">Get In Touch</SectionHeading>
+
+        <div className="grid md:grid-cols-2 gap-16 items-start">
+          {/* Left: info */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="space-y-8"
+          >
+            <p className="text-lg text-muted-foreground font-light leading-relaxed">
+              Have a project in mind, a question, or just want to say hello? Fill out the form or reach me directly — I'll get back to you as soon as possible.
+            </p>
+
+            <div className="space-y-5">
+              <a href="mailto:shihab@example.com" className="flex items-center gap-4 group" data-testid="link-email-contact">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                  <Mail className="w-4 h-4 text-primary" />
+                </div>
+                <div>
+                  <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">Email</p>
+                  <p className="text-foreground text-sm group-hover:text-primary transition-colors">shihab@example.com</p>
+                </div>
+              </a>
+
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group" data-testid="link-facebook-contact">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                  <SiFacebook className="w-4 h-4 text-primary" />
+                </div>
+                <div>
+                  <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">Facebook</p>
+                  <p className="text-foreground text-sm group-hover:text-primary transition-colors">Shihab Ahmed</p>
+                </div>
+              </a>
+
+              <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group" data-testid="link-whatsapp-contact">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                  <SiWhatsapp className="w-4 h-4 text-primary" />
+                </div>
+                <div>
+                  <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">WhatsApp</p>
+                  <p className="text-foreground text-sm group-hover:text-primary transition-colors">Message me directly</p>
+                </div>
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Right: form */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            {sent ? (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="h-full flex flex-col items-center justify-center text-center p-12 border border-primary/20 rounded-2xl bg-primary/5"
+              >
+                <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-6">
+                  <Send className="w-7 h-7 text-primary" />
+                </div>
+                <h3 className="text-2xl font-light text-foreground mb-2">Message Sent!</h3>
+                <p className="text-muted-foreground font-light">Thanks for reaching out. I'll get back to you soon.</p>
+              </motion.div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5" data-testid="form-contact">
+                <div className="space-y-2">
+                  <label className="font-mono text-xs text-muted-foreground uppercase tracking-wider">Your Name</label>
+                  <input
+                    type="text"
+                    required
+                    value={form.name}
+                    onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
+                    placeholder="John Doe"
+                    className="w-full bg-card border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary/50 transition-colors text-sm"
+                    data-testid="input-name"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="font-mono text-xs text-muted-foreground uppercase tracking-wider">Email Address</label>
+                  <input
+                    type="email"
+                    required
+                    value={form.email}
+                    onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
+                    placeholder="john@example.com"
+                    className="w-full bg-card border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary/50 transition-colors text-sm"
+                    data-testid="input-email"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="font-mono text-xs text-muted-foreground uppercase tracking-wider">Message</label>
+                  <textarea
+                    required
+                    rows={5}
+                    value={form.message}
+                    onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
+                    placeholder="Tell me about your project..."
+                    className="w-full bg-card border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary/50 transition-colors text-sm resize-none"
+                    data-testid="input-message"
+                  />
+                </div>
+                <Button type="submit" className="w-full h-12 font-mono uppercase tracking-wider text-sm relative overflow-hidden group" data-testid="button-submit">
+                  <span className="relative z-10 flex items-center gap-2">
+                    <Send className="w-4 h-4" />
+                    Send Message
+                  </span>
+                  <div className="absolute inset-0 bg-primary/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+                </Button>
+              </form>
+            )}
+          </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -427,9 +576,9 @@ const Footer = () => (
         Designed & Built by Shihab Ahmed © {new Date().getFullYear()}
       </p>
       <div className="flex items-center gap-6">
-        <a href="#" className="text-muted-foreground hover:text-primary transition-colors" aria-label="GitHub"><Github className="w-5 h-5" /></a>
-        <a href="#" className="text-muted-foreground hover:text-primary transition-colors" aria-label="LinkedIn"><Linkedin className="w-5 h-5" /></a>
-        <a href="#" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Twitter"><Twitter className="w-5 h-5" /></a>
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Facebook"><SiFacebook className="w-5 h-5" /></a>
+        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="WhatsApp"><SiWhatsapp className="w-5 h-5" /></a>
+        <a href="#contact" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Email"><Mail className="w-5 h-5" /></a>
       </div>
     </div>
   </footer>
