@@ -5,8 +5,8 @@ import projectPhotoshop from "@assets/project_photoshop.png";
 import projectCanva from "@assets/project_canva.png";
 import projectVideo from "@assets/project_video.png";
 import { motion, useScroll, useTransform, useSpring, AnimatePresence } from "framer-motion";
-import { SiTypescript, SiReact, SiTailwindcss, SiCss, SiHtml5, SiGit, SiJavascript, SiFigma, SiFacebook, SiWhatsapp, SiCanva } from "react-icons/si";
-import { ArrowRight, ExternalLink, ChevronDown, Terminal, Mail, Send, Layers, Video, Image } from "lucide-react";
+import { SiFacebook, SiWhatsapp } from "react-icons/si";
+import { ArrowRight, ExternalLink, ChevronDown, Terminal, Mail, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Cursor = () => {
@@ -393,42 +393,130 @@ const Projects = () => {
   );
 };
 
-const Skills = () => {
-  const skills = [
-    { name: "Photoshop", icon: Layers },
-    { name: "Canva", icon: SiCanva },
-    { name: "CapCut", icon: Video },
-    { name: "Figma", icon: SiFigma },
-    { name: "Photo Edit", icon: Image },
-    { name: "HTML5", icon: SiHtml5 },
-    { name: "CSS3", icon: SiCss },
-    { name: "JavaScript", icon: SiJavascript },
-    { name: "React", icon: SiReact },
-    { name: "Tailwind CSS", icon: SiTailwindcss },
-    { name: "Git", icon: SiGit },
-    { name: "TypeScript", icon: SiTypescript },
+const Education = () => {
+  const courses = [
+    "C Programming",
+    "Data Structures",
+    "Computer Networks",
+    "Database Management",
+    "Web Development",
+    "Operating Systems",
+    "Digital Electronics",
+    "Object-Oriented Programming",
   ];
 
   return (
-    <section id="skills" className="py-32 relative overflow-hidden">
+    <section id="education" className="py-32 relative overflow-hidden">
       <div className="absolute inset-0 bg-primary/5 skew-y-3 transform origin-bottom-left z-0" />
       <div className="container mx-auto px-6 max-w-5xl relative z-10">
-        <SectionHeading index="04.">Arsenal</SectionHeading>
-        
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
-          {skills.map((skill, i) => (
-            <motion.div
-              key={skill.name}
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05 }}
-              className="flex flex-col items-center justify-center p-6 bg-card border border-border rounded-xl hover:border-primary/50 hover:bg-primary/5 transition-all group cursor-default"
-            >
-              <skill.icon className="w-8 h-8 mb-4 text-muted-foreground group-hover:text-primary transition-colors" />
-              <span className="font-mono text-xs text-foreground group-hover:text-primary transition-colors">{skill.name}</span>
-            </motion.div>
-          ))}
+        <SectionHeading index="04.">Education</SectionHeading>
+
+        <div className="grid md:grid-cols-2 gap-12 items-start">
+          {/* Main card */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="relative group"
+          >
+            <div className="absolute inset-0 bg-primary/20 translate-x-3 translate-y-3 rounded-2xl transition-transform group-hover:translate-x-1 group-hover:translate-y-1" />
+            <div className="relative bg-card border border-border rounded-2xl p-8 space-y-6">
+              {/* Institute badge */}
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center flex-shrink-0">
+                  <Terminal className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <p className="font-mono text-xs text-primary uppercase tracking-widest">Institute</p>
+                  <p className="text-foreground font-light text-sm leading-snug">Bogura Polytechnic Institute</p>
+                </div>
+              </div>
+
+              <div className="h-px bg-border" />
+
+              {/* Degree */}
+              <div>
+                <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-1">Degree</p>
+                <h3 className="text-2xl text-foreground font-light">Diploma in Engineering</h3>
+              </div>
+
+              {/* Department */}
+              <div>
+                <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-1">Department</p>
+                <p className="text-foreground">Computer Science & Technology <span className="text-primary font-mono">(CST)</span></p>
+              </div>
+
+              {/* Semester progress */}
+              <div>
+                <div className="flex justify-between items-center mb-3">
+                  <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">Current Semester</p>
+                  <span className="font-mono text-xs text-primary bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">5th Semester</span>
+                </div>
+                <div className="w-full h-2 bg-border rounded-full overflow-hidden">
+                  <motion.div
+                    className="h-full bg-primary rounded-full"
+                    initial={{ width: 0 }}
+                    whileInView={{ width: "62.5%" }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1.2, ease: "easeOut", delay: 0.3 }}
+                  />
+                </div>
+                <div className="flex justify-between mt-1">
+                  <span className="font-mono text-xs text-muted-foreground">1st</span>
+                  <span className="font-mono text-xs text-muted-foreground">8th (Final)</span>
+                </div>
+              </div>
+
+              {/* Status */}
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                <p className="font-mono text-xs text-primary">Currently Enrolled · In Progress</p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right: courses & info */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.15 }}
+            className="space-y-8"
+          >
+            <div>
+              <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-4">Key Subjects</p>
+              <div className="grid grid-cols-2 gap-3">
+                {courses.map((course, i) => (
+                  <motion.div
+                    key={course}
+                    initial={{ opacity: 0, x: 10 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.06 }}
+                    className="flex items-center gap-2 text-sm text-muted-foreground"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
+                    {course}
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-card border border-border rounded-xl p-6 space-y-4">
+              <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">About the Program</p>
+              <p className="text-sm text-muted-foreground font-light leading-relaxed">
+                The 4-year Diploma in Computer Science & Technology at Bogura Polytechnic Institute provides hands-on training in programming, networking, database systems, and software development — preparing students for both industry roles and higher education.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              {["Bangladesh Technical Education Board", "BTEB", "4-Year Diploma"].map(tag => (
+                <span key={tag} className="font-mono text-xs text-primary px-3 py-1 rounded-full border border-primary/20 bg-primary/5">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
@@ -608,7 +696,7 @@ export default function Home() {
             <a href="#about" className="hover:text-primary transition-colors">01. About</a>
             <a href="#experience" className="hover:text-primary transition-colors">02. Experience</a>
             <a href="#projects" className="hover:text-primary transition-colors">03. Work</a>
-            <a href="#skills" className="hover:text-primary transition-colors">04. Arsenal</a>
+            <a href="#education" className="hover:text-primary transition-colors">04. Education</a>
             <a href="#contact" className="hover:text-primary transition-colors">05. Contact</a>
           </div>
           <Button variant="outline" size="sm" className="md:hidden font-mono text-xs border-primary/20 text-primary">Menu</Button>
@@ -620,7 +708,7 @@ export default function Home() {
         <About />
         <Experience />
         <Projects />
-        <Skills />
+        <Education />
         <Contact />
       </main>
       
