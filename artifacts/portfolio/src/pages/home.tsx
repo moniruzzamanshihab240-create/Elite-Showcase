@@ -30,21 +30,31 @@ const Text3D = ({ text, className, delay = 0 }: { text: string; className?: stri
 };
 
 const ScrollText3D = ({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) => {
-  const letters = text.split("");
+  const words = text.split(" ");
+  let globalIndex = 0;
   return (
-    <span className={className} style={{ display: "inline-block", perspective: "800px" }}>
-      {letters.map((char, i) => (
-        <motion.span
-          key={i}
-          initial={{ opacity: 0, rotateX: 70, y: 24, filter: "blur(4px)", scale: 0.9 }}
-          whileInView={{ opacity: 1, rotateX: 0, y: 0, filter: "blur(0px)", scale: 1 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5, delay: delay + i * 0.035, ease: [0.215, 0.61, 0.355, 1] }}
-          style={{ display: "inline-block", transformOrigin: "top center", transformStyle: "preserve-3d" }}
-        >
-          {char === " " ? "\u00A0" : char}
-        </motion.span>
-      ))}
+    <span className={className} style={{ display: "inline" }}>
+      {words.map((word, wi) => {
+        const wordStart = globalIndex;
+        globalIndex += word.length;
+        return (
+          <span key={wi} style={{ display: "inline-block", whiteSpace: "nowrap", perspective: "600px" }}>
+            {word.split("").map((char, ci) => (
+              <motion.span
+                key={ci}
+                initial={{ opacity: 0, rotateX: 70, y: 20, filter: "blur(4px)", scale: 0.9 }}
+                whileInView={{ opacity: 1, rotateX: 0, y: 0, filter: "blur(0px)", scale: 1 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: delay + (wordStart + ci) * 0.03, ease: [0.215, 0.61, 0.355, 1] }}
+                style={{ display: "inline-block", transformOrigin: "top center" }}
+              >
+                {char}
+              </motion.span>
+            ))}
+            {wi < words.length - 1 && <span style={{ display: "inline-block" }}>&nbsp;</span>}
+          </span>
+        );
+      })}
     </span>
   );
 };
@@ -52,7 +62,7 @@ const ScrollText3D = ({ text, className, delay = 0 }: { text: string; className?
 const WordReveal = ({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) => {
   const words = text.split(" ");
   return (
-    <span className={className} style={{ display: "inline", perspective: "500px" }}>
+    <span className={className} style={{ display: "inline" }}>
       {words.map((word, i) => (
         <motion.span
           key={i}
@@ -134,7 +144,7 @@ const Cursor = () => {
 };
 
 const SectionHeading = ({ children, index }: { children: string, index: string }) => (
-  <div className="flex items-end gap-4 mb-12 md:mb-20" style={{ perspective: "600px" }}>
+  <div className="flex items-end gap-4 mb-12 md:mb-20">
     <SubheadReveal className="text-primary font-mono text-sm md:text-base" delay={0.05}>{index}</SubheadReveal>
     <h2 className="text-3xl md:text-5xl font-light tracking-tight text-foreground">
       <ScrollText3D text={children} delay={0.1} />
@@ -401,7 +411,7 @@ const Experience = () => {
               
               <div className="grid md:grid-cols-[200px_1fr] gap-4 md:gap-12 items-baseline mb-4">
                 <SubheadReveal className="font-mono text-sm text-muted-foreground" delay={i * 0.05}>{exp.period}</SubheadReveal>
-                <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4" style={{ perspective: "500px" }}>
+                <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
                   <h3 className="text-2xl text-foreground font-medium">
                     <ScrollText3D text={exp.role} delay={0.05 + i * 0.05} />
                   </h3>
@@ -497,7 +507,7 @@ const Projects = () => {
               </div>
               
               <div className="w-full md:w-2/5 space-y-6">
-                <h3 className="text-3xl md:text-4xl text-foreground font-light" style={{ perspective: "600px" }}>
+                <h3 className="text-3xl md:text-4xl text-foreground font-light">
                   <ScrollText3D text={project.title} delay={0.05} />
                 </h3>
                 <p className="text-muted-foreground font-light leading-relaxed">
@@ -561,7 +571,7 @@ const Education = () => {
                 </div>
                 <div>
                   <SubheadReveal className="font-mono text-xs text-primary uppercase tracking-widest" delay={0.05}>Institute</SubheadReveal>
-                  <p className="text-foreground font-light text-sm leading-snug" style={{ perspective: "400px" }}>
+                  <p className="text-foreground font-light text-sm leading-snug">
                     <ScrollText3D text="Bogura Polytechnic Institute" delay={0.1} />
                   </p>
                 </div>
@@ -572,7 +582,7 @@ const Education = () => {
               {/* Degree */}
               <div>
                 <SubheadReveal className="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-1" delay={0.1}>Degree</SubheadReveal>
-                <h3 className="text-2xl text-foreground font-light" style={{ perspective: "500px" }}>
+                <h3 className="text-2xl text-foreground font-light">
                   <ScrollText3D text="Diploma in Engineering" delay={0.15} />
                 </h3>
               </div>
@@ -580,7 +590,7 @@ const Education = () => {
               {/* Department */}
               <div>
                 <SubheadReveal className="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-1" delay={0.2}>Department</SubheadReveal>
-                <p className="text-foreground" style={{ perspective: "400px" }}>
+                <p className="text-foreground">
                   <ScrollText3D text="Computer Science & Technology" delay={0.25} />
                   {" "}<span className="text-primary font-mono">(CST)</span>
                 </p>
