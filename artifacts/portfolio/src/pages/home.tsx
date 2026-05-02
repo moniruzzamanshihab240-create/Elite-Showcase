@@ -13,20 +13,13 @@ import { Button } from "@/components/ui/button";
 const Text3D = ({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) => {
   const letters = text.split("");
   return (
-    <span
-      className={className}
-      style={{ display: "inline-block", perspective: "600px" }}
-    >
+    <span className={className} style={{ display: "inline-block", perspective: "600px" }}>
       {letters.map((char, i) => (
         <motion.span
           key={i}
           initial={{ opacity: 0, rotateX: 90, y: 30, filter: "blur(6px)" }}
           animate={{ opacity: 1, rotateX: 0, y: 0, filter: "blur(0px)" }}
-          transition={{
-            duration: 0.55,
-            delay: delay + i * 0.04,
-            ease: [0.215, 0.61, 0.355, 1],
-          }}
+          transition={{ duration: 0.55, delay: delay + i * 0.04, ease: [0.215, 0.61, 0.355, 1] }}
           style={{ display: "inline-block", transformOrigin: "top center", transformStyle: "preserve-3d" }}
         >
           {char === " " ? "\u00A0" : char}
@@ -35,6 +28,59 @@ const Text3D = ({ text, className, delay = 0 }: { text: string; className?: stri
     </span>
   );
 };
+
+const ScrollText3D = ({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) => {
+  const letters = text.split("");
+  return (
+    <span className={className} style={{ display: "inline-block", perspective: "800px" }}>
+      {letters.map((char, i) => (
+        <motion.span
+          key={i}
+          initial={{ opacity: 0, rotateX: 70, y: 24, filter: "blur(4px)", scale: 0.9 }}
+          whileInView={{ opacity: 1, rotateX: 0, y: 0, filter: "blur(0px)", scale: 1 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.5, delay: delay + i * 0.035, ease: [0.215, 0.61, 0.355, 1] }}
+          style={{ display: "inline-block", transformOrigin: "top center", transformStyle: "preserve-3d" }}
+        >
+          {char === " " ? "\u00A0" : char}
+        </motion.span>
+      ))}
+    </span>
+  );
+};
+
+const WordReveal = ({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) => {
+  const words = text.split(" ");
+  return (
+    <span className={className} style={{ display: "inline", perspective: "500px" }}>
+      {words.map((word, i) => (
+        <motion.span
+          key={i}
+          initial={{ opacity: 0, y: 18, rotateX: 30, filter: "blur(3px)" }}
+          whileInView={{ opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)" }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.45, delay: delay + i * 0.055, ease: [0.215, 0.61, 0.355, 1] }}
+          style={{ display: "inline-block", transformOrigin: "bottom center", marginRight: "0.28em" }}
+        >
+          {word}
+        </motion.span>
+      ))}
+    </span>
+  );
+};
+
+const SubheadReveal = ({ children, className, delay = 0 }: { children: string; className?: string; delay?: number }) => (
+  <motion.span
+    className={className}
+    initial={{ opacity: 0, y: 12, rotateX: 45, filter: "blur(3px)" }}
+    whileInView={{ opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)" }}
+    viewport={{ once: true, margin: "-30px" }}
+    transition={{ duration: 0.4, delay, ease: [0.215, 0.61, 0.355, 1] }}
+    style={{ display: "inline-block", transformOrigin: "bottom center" }}
+  >
+    {children}
+  </motion.span>
+);
 
 const Cursor = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -87,17 +133,21 @@ const Cursor = () => {
   );
 };
 
-const SectionHeading = ({ children, index }: { children: React.ReactNode, index: string }) => (
-  <motion.div 
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-100px" }}
-    className="flex items-end gap-4 mb-12 md:mb-20"
-  >
-    <span className="text-primary font-mono text-sm md:text-base">{index}</span>
-    <h2 className="text-3xl md:text-5xl font-light tracking-tight text-foreground">{children}</h2>
-    <div className="h-px bg-border flex-grow mb-2 md:mb-3 ml-4 max-w-[200px]" />
-  </motion.div>
+const SectionHeading = ({ children, index }: { children: string, index: string }) => (
+  <div className="flex items-end gap-4 mb-12 md:mb-20" style={{ perspective: "600px" }}>
+    <SubheadReveal className="text-primary font-mono text-sm md:text-base" delay={0.05}>{index}</SubheadReveal>
+    <h2 className="text-3xl md:text-5xl font-light tracking-tight text-foreground">
+      <ScrollText3D text={children} delay={0.1} />
+    </h2>
+    <motion.div
+      initial={{ scaleX: 0, opacity: 0 }}
+      whileInView={{ scaleX: 1, opacity: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
+      style={{ transformOrigin: "left" }}
+      className="h-px bg-border flex-grow mb-2 md:mb-3 ml-4 max-w-[200px]"
+    />
+  </div>
 );
 
 const Hero = () => {
@@ -139,13 +189,13 @@ const Hero = () => {
             >.</motion.span>
           </h1>
 
-          <motion.p 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3, delay: 0.6 }}
             className="text-lg md:text-2xl text-muted-foreground font-light max-w-lg leading-relaxed mb-10"
           >
-            Frontend Web Developer crafting precise, human-centric digital experiences with clean code and intuitive interfaces.
+            <WordReveal text="Frontend Web Developer crafting precise, human-centric digital experiences with clean code and intuitive interfaces." delay={0.7} />
           </motion.p>
 
           <motion.div 
@@ -234,30 +284,39 @@ const About = () => {
         <SectionHeading index="01.">About</SectionHeading>
         
         <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-center">
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            className="space-y-6 text-lg text-muted-foreground font-light leading-relaxed"
-          >
+          <div className="space-y-6 text-lg text-muted-foreground font-light leading-relaxed">
             <p>
-              I'm a Frontend Web Developer passionate about building beautiful, responsive, and user-friendly interfaces. I focus on writing clean, maintainable code that creates seamless digital experiences.
+              <WordReveal text="I'm a Frontend Web Developer passionate about building beautiful, responsive, and user-friendly interfaces. I focus on writing clean, maintainable code that creates seamless digital experiences." delay={0} />
             </p>
             <p>
-              I thrive at the intersection of design and development — translating ideas into pixel-perfect UIs with a strong emphasis on performance, accessibility, and thoughtful interaction design.
+              <WordReveal text="I thrive at the intersection of design and development — translating ideas into pixel-perfect UIs with a strong emphasis on performance, accessibility, and thoughtful interaction design." delay={0.1} />
             </p>
             <div className="pt-4 flex items-center gap-4">
               <div className="flex flex-col">
-                <span className="text-4xl text-foreground font-light">3+</span>
-                <span className="font-mono text-xs text-primary uppercase tracking-wider mt-1">Years Exp</span>
+                <motion.span
+                  initial={{ opacity: 0, y: 20, rotateX: 40 }}
+                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                  style={{ display: "inline-block", transformOrigin: "bottom" }}
+                  className="text-4xl text-foreground font-light"
+                >3+</motion.span>
+                <SubheadReveal className="font-mono text-xs text-primary uppercase tracking-wider mt-1" delay={0.3}>Years Exp</SubheadReveal>
               </div>
               <div className="w-px h-12 bg-border mx-4" />
               <div className="flex flex-col">
-                <span className="text-4xl text-foreground font-light">Web</span>
-                <span className="font-mono text-xs text-primary uppercase tracking-wider mt-1">Focused</span>
+                <motion.span
+                  initial={{ opacity: 0, y: 20, rotateX: 40 }}
+                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.35 }}
+                  style={{ display: "inline-block", transformOrigin: "bottom" }}
+                  className="text-4xl text-foreground font-light"
+                >Web</motion.span>
+                <SubheadReveal className="font-mono text-xs text-primary uppercase tracking-wider mt-1" delay={0.45}>Focused</SubheadReveal>
               </div>
             </div>
-          </motion.div>
+          </div>
           
           <motion.div 
             initial={{ opacity: 0, scale: 0.95 }}
@@ -341,15 +400,21 @@ const Experience = () => {
               )}
               
               <div className="grid md:grid-cols-[200px_1fr] gap-4 md:gap-12 items-baseline mb-4">
-                <div className="font-mono text-sm text-muted-foreground">{exp.period}</div>
-                <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
-                  <h3 className="text-2xl text-foreground font-medium">{exp.role}</h3>
+                <SubheadReveal className="font-mono text-sm text-muted-foreground" delay={i * 0.05}>{exp.period}</SubheadReveal>
+                <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4" style={{ perspective: "500px" }}>
+                  <h3 className="text-2xl text-foreground font-medium">
+                    <ScrollText3D text={exp.role} delay={0.05 + i * 0.05} />
+                  </h3>
                   <span className="text-primary hidden md:inline">/</span>
-                  <span className="text-lg text-muted-foreground">{exp.company}</span>
+                  <span className="text-lg text-muted-foreground">
+                    <SubheadReveal delay={0.15 + i * 0.05}>{exp.company}</SubheadReveal>
+                  </span>
                 </div>
               </div>
               <div className="md:pl-[248px]">
-                <p className="text-muted-foreground font-light leading-relaxed">{exp.description}</p>
+                <p className="text-muted-foreground font-light leading-relaxed">
+                  <WordReveal text={exp.description} delay={0.1 + i * 0.04} />
+                </p>
               </div>
             </motion.div>
           ))}
@@ -432,9 +497,11 @@ const Projects = () => {
               </div>
               
               <div className="w-full md:w-2/5 space-y-6">
-                <h3 className="text-3xl md:text-4xl text-foreground font-light">{project.title}</h3>
+                <h3 className="text-3xl md:text-4xl text-foreground font-light" style={{ perspective: "600px" }}>
+                  <ScrollText3D text={project.title} delay={0.05} />
+                </h3>
                 <p className="text-muted-foreground font-light leading-relaxed">
-                  {project.description}
+                  <WordReveal text={project.description} delay={0.1} />
                 </p>
                 <div className="flex flex-wrap gap-3">
                   {project.tech.map(t => (
@@ -493,8 +560,10 @@ const Education = () => {
                   <Terminal className="w-5 h-5 text-primary" />
                 </div>
                 <div>
-                  <p className="font-mono text-xs text-primary uppercase tracking-widest">Institute</p>
-                  <p className="text-foreground font-light text-sm leading-snug">Bogura Polytechnic Institute</p>
+                  <SubheadReveal className="font-mono text-xs text-primary uppercase tracking-widest" delay={0.05}>Institute</SubheadReveal>
+                  <p className="text-foreground font-light text-sm leading-snug" style={{ perspective: "400px" }}>
+                    <ScrollText3D text="Bogura Polytechnic Institute" delay={0.1} />
+                  </p>
                 </div>
               </div>
 
@@ -502,14 +571,19 @@ const Education = () => {
 
               {/* Degree */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-1">Degree</p>
-                <h3 className="text-2xl text-foreground font-light">Diploma in Engineering</h3>
+                <SubheadReveal className="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-1" delay={0.1}>Degree</SubheadReveal>
+                <h3 className="text-2xl text-foreground font-light" style={{ perspective: "500px" }}>
+                  <ScrollText3D text="Diploma in Engineering" delay={0.15} />
+                </h3>
               </div>
 
               {/* Department */}
               <div>
-                <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-1">Department</p>
-                <p className="text-foreground">Computer Science & Technology <span className="text-primary font-mono">(CST)</span></p>
+                <SubheadReveal className="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-1" delay={0.2}>Department</SubheadReveal>
+                <p className="text-foreground" style={{ perspective: "400px" }}>
+                  <ScrollText3D text="Computer Science & Technology" delay={0.25} />
+                  {" "}<span className="text-primary font-mono">(CST)</span>
+                </p>
               </div>
 
               {/* Semester progress */}
@@ -569,9 +643,9 @@ const Education = () => {
             </div>
 
             <div className="bg-card border border-border rounded-xl p-6 space-y-4">
-              <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">About the Program</p>
+              <SubheadReveal className="font-mono text-xs text-muted-foreground uppercase tracking-wider" delay={0.05}>About the Program</SubheadReveal>
               <p className="text-sm text-muted-foreground font-light leading-relaxed">
-                The 4-year Diploma in Computer Science & Technology at Bogura Polytechnic Institute provides hands-on training in programming, networking, database systems, and software development — preparing students for both industry roles and higher education.
+                <WordReveal text="The 4-year Diploma in Computer Science & Technology at Bogura Polytechnic Institute provides hands-on training in programming, networking, database systems, and software development — preparing students for both industry roles and higher education." delay={0.1} />
               </p>
             </div>
 
@@ -615,7 +689,7 @@ const Contact = () => {
             className="space-y-8"
           >
             <p className="text-lg text-muted-foreground font-light leading-relaxed">
-              Have a project in mind, a question, or just want to say hello? Fill out the form or reach me directly — I'll get back to you as soon as possible.
+              <WordReveal text="Have a project in mind, a question, or just want to say hello? Fill out the form or reach me directly — I'll get back to you as soon as possible." delay={0.05} />
             </p>
 
             <div className="space-y-5">
