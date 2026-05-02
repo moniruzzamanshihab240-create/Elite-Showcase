@@ -1,4 +1,5 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useCallback } from "react";
+import { HeroScene, SectionScene } from "@/components/ThreeScene";
 import profilePhoto from "@assets/464085750_893463829420173_1626958450161354801_n_1777614015662.jpg";
 import heroPhoto from "@assets/shihab2_1777614403149.jpg";
 import projectPhotoshop from "@assets/project_photoshop.png";
@@ -80,9 +81,10 @@ const Hero = () => {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 z-0 opacity-20">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-[30rem] h-[30rem] bg-blue-500/10 rounded-full blur-[150px]" />
+      <HeroScene />
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-[30rem] h-[30rem] bg-blue-500/5 rounded-full blur-[150px]" />
       </div>
       
       <motion.div 
@@ -193,8 +195,9 @@ const Hero = () => {
 
 const About = () => {
   return (
-    <section id="about" className="py-32 relative">
-      <div className="container mx-auto px-6 max-w-5xl">
+    <section id="about" className="py-32 relative overflow-hidden">
+      <SectionScene />
+      <div className="container mx-auto px-6 max-w-5xl relative z-10">
         <SectionHeading index="01.">About</SectionHeading>
         
         <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-center">
@@ -353,9 +356,27 @@ const Projects = () => {
               viewport={{ once: true, margin: "-100px" }}
               className={`flex flex-col ${i % 2 !== 0 ? 'md:flex-row-reverse' : 'md:flex-row'} gap-8 md:gap-16 items-center`}
             >
-              <div className="w-full md:w-3/5 group relative">
+              <div
+                className="w-full md:w-3/5 group relative"
+                style={{ perspective: "900px" }}
+                onMouseMove={e => {
+                  const el = e.currentTarget.querySelector(".tilt-inner") as HTMLElement;
+                  if (!el) return;
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const x = ((e.clientY - rect.top) / rect.height - 0.5) * 14;
+                  const y = ((e.clientX - rect.left) / rect.width - 0.5) * -14;
+                  el.style.transform = `rotateX(${x}deg) rotateY(${y}deg) scale3d(1.03,1.03,1.03)`;
+                }}
+                onMouseLeave={e => {
+                  const el = e.currentTarget.querySelector(".tilt-inner") as HTMLElement;
+                  if (el) el.style.transform = "rotateX(0deg) rotateY(0deg) scale3d(1,1,1)";
+                }}
+              >
                 <div className="absolute inset-0 bg-primary/20 translate-x-4 translate-y-4 rounded-lg transition-transform group-hover:translate-x-2 group-hover:translate-y-2" />
-                <div className="relative aspect-video bg-card border border-border rounded-lg overflow-hidden">
+                <div
+                  className="tilt-inner relative aspect-video bg-card border border-border rounded-lg overflow-hidden"
+                  style={{ transition: "transform 0.12s ease-out", transformStyle: "preserve-3d" }}
+                >
                   <img
                     src={project.image}
                     alt={project.title}
@@ -363,6 +384,8 @@ const Projects = () => {
                     data-testid={`img-project-${i}`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    style={{ background: "linear-gradient(135deg, rgba(245,158,11,0.08) 0%, transparent 50%, rgba(245,158,11,0.05) 100%)" }} />
                 </div>
               </div>
               
@@ -407,6 +430,7 @@ const Education = () => {
 
   return (
     <section id="education" className="py-32 relative overflow-hidden">
+      <SectionScene />
       <div className="absolute inset-0 bg-primary/5 skew-y-3 transform origin-bottom-left z-0" />
       <div className="container mx-auto px-6 max-w-5xl relative z-10">
         <SectionHeading index="04.">Education</SectionHeading>
