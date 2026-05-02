@@ -7,8 +7,34 @@ import projectCanva from "@assets/project_canva.png";
 import projectVideo from "@assets/project_video.png";
 import { motion, useScroll, useTransform, useSpring, AnimatePresence } from "framer-motion";
 import { SiFacebook, SiWhatsapp } from "react-icons/si";
-import { ArrowRight, ExternalLink, ChevronDown, Terminal, Mail, Send } from "lucide-react";
+import { ArrowRight, ExternalLink, ChevronDown, Terminal, Mail, Send, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+const Text3D = ({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) => {
+  const letters = text.split("");
+  return (
+    <span
+      className={className}
+      style={{ display: "inline-block", perspective: "600px" }}
+    >
+      {letters.map((char, i) => (
+        <motion.span
+          key={i}
+          initial={{ opacity: 0, rotateX: 90, y: 30, filter: "blur(6px)" }}
+          animate={{ opacity: 1, rotateX: 0, y: 0, filter: "blur(0px)" }}
+          transition={{
+            duration: 0.55,
+            delay: delay + i * 0.04,
+            ease: [0.215, 0.61, 0.355, 1],
+          }}
+          style={{ display: "inline-block", transformOrigin: "top center", transformStyle: "preserve-3d" }}
+        >
+          {char === " " ? "\u00A0" : char}
+        </motion.span>
+      ))}
+    </span>
+  );
+};
 
 const Cursor = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -103,14 +129,15 @@ const Hero = () => {
             <span className="font-mono text-primary tracking-wider uppercase text-sm">System initialized</span>
           </motion.div>
 
-          <motion.h1 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-5xl md:text-6xl lg:text-7xl font-light tracking-tighter mb-6"
-          >
-            Shihab Ahmed<span className="text-primary">.</span>
-          </motion.h1>
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-light tracking-tighter mb-6">
+            <Text3D text="Shihab Ahmed" delay={0.3} />
+            <motion.span
+              initial={{ opacity: 0, scale: 0, rotateZ: -30 }}
+              animate={{ opacity: 1, scale: 1, rotateZ: 0 }}
+              transition={{ duration: 0.5, delay: 1.0, ease: "backOut" }}
+              className="text-primary inline-block"
+            >.</motion.span>
+          </h1>
 
           <motion.p 
             initial={{ opacity: 0, y: 30 }}
@@ -156,7 +183,13 @@ const Hero = () => {
           className="relative flex-shrink-0"
         >
           <div className="absolute -inset-2 rounded-3xl bg-gradient-to-br from-primary/30 via-primary/10 to-transparent blur-xl" />
-          <div className="relative w-64 h-80 md:w-80 md:h-[420px] rounded-3xl overflow-hidden border border-primary/20">
+          {/* Floating photo wrapper */}
+          <motion.div
+            animate={{ y: [0, -14, 0], rotateZ: [0, 0.8, 0, -0.8, 0] }}
+            transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
+            className="relative w-64 h-80 md:w-80 md:h-[420px] rounded-3xl overflow-hidden border border-primary/20"
+            style={{ boxShadow: "0 0 40px rgba(245,158,11,0.15), 0 20px 60px rgba(0,0,0,0.5)" }}
+          >
             <img
               src={heroPhoto}
               alt="Shihab Ahmed"
@@ -164,10 +197,10 @@ const Hero = () => {
               data-testid="img-hero"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent" />
-          </div>
+          </motion.div>
           <motion.div
             animate={{ y: [0, -8, 0] }}
-            transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+            transition={{ repeat: Infinity, duration: 3, ease: "easeInOut", delay: 0.5 }}
             className="absolute -bottom-5 -left-5 bg-card border border-border rounded-xl px-4 py-3 backdrop-blur-sm"
           >
             <span className="font-mono text-xs text-primary">Frontend Developer</span>
@@ -235,7 +268,12 @@ const About = () => {
             <div className="absolute inset-0 bg-primary/10 rounded-full blur-3xl opacity-40" />
             <div className="relative">
               <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-primary/40 via-transparent to-primary/10 blur-sm" />
-              <div className="relative w-72 h-80 md:w-80 md:h-96 rounded-2xl overflow-hidden border border-primary/20">
+              <motion.div
+                animate={{ y: [0, -12, 0], rotateZ: [0, -0.6, 0, 0.6, 0] }}
+                transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
+                className="relative w-72 h-80 md:w-80 md:h-96 rounded-2xl overflow-hidden border border-primary/20"
+                style={{ boxShadow: "0 0 35px rgba(245,158,11,0.12), 0 20px 50px rgba(0,0,0,0.4)" }}
+              >
                 <img
                   src={profilePhoto}
                   alt="Shihab Ahmed"
@@ -243,10 +281,14 @@ const About = () => {
                   data-testid="img-profile"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
-              </div>
-              <div className="absolute -bottom-4 -right-4 bg-card border border-border rounded-xl px-4 py-3 backdrop-blur-sm">
+              </motion.div>
+              <motion.div
+                animate={{ y: [0, -6, 0] }}
+                transition={{ repeat: Infinity, duration: 4, ease: "easeInOut", delay: 1 }}
+                className="absolute -bottom-4 -right-4 bg-card border border-border rounded-xl px-4 py-3 backdrop-blur-sm"
+              >
                 <span className="font-mono text-xs text-primary">Available for work</span>
-              </div>
+              </motion.div>
             </div>
           </motion.div>
         </div>
@@ -703,6 +745,7 @@ export default function Home() {
     damping: 30,
     restDelta: 0.001
   });
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <div className="bg-background text-foreground min-h-screen selection:bg-primary/30 selection:text-primary">
@@ -723,8 +766,48 @@ export default function Home() {
             <a href="#education" className="hover:text-primary transition-colors">04. Education</a>
             <a href="#contact" className="hover:text-primary transition-colors">05. Contact</a>
           </div>
-          <Button variant="outline" size="sm" className="md:hidden font-mono text-xs border-primary/20 text-primary">Menu</Button>
+          <button
+            className="md:hidden flex items-center justify-center w-10 h-10 rounded-lg border border-primary/20 text-primary hover:bg-primary/10 transition-colors"
+            onClick={() => setMobileMenuOpen(o => !o)}
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
+
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="md:hidden overflow-hidden border-t border-border/50 bg-background/95 backdrop-blur-xl"
+            >
+              <div className="container mx-auto px-6 py-4 flex flex-col gap-1">
+                {[
+                  { href: "#about", label: "01. About" },
+                  { href: "#experience", label: "02. Experience" },
+                  { href: "#projects", label: "03. Work" },
+                  { href: "#education", label: "04. Education" },
+                  { href: "#contact", label: "05. Contact" },
+                ].map((item, i) => (
+                  <motion.a
+                    key={item.href}
+                    href={item.href}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.07 }}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="font-mono text-sm py-3 px-4 rounded-lg hover:text-primary hover:bg-primary/5 transition-colors border-b border-border/20 last:border-0"
+                  >
+                    {item.label}
+                  </motion.a>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
 
       <main>
