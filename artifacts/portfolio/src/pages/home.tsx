@@ -38,15 +38,15 @@ const ScrollText3D = ({ text, className, delay = 0 }: { text: string; className?
         const wordStart = globalIndex;
         globalIndex += word.length;
         return (
-          <span key={wi} style={{ display: "inline-block", whiteSpace: "nowrap", perspective: "600px" }}>
+          <span key={wi} style={{ display: "inline-block", whiteSpace: "nowrap", overflow: "visible" }}>
             {word.split("").map((char, ci) => (
               <motion.span
                 key={ci}
-                initial={{ opacity: 0, rotateX: 70, y: 20, filter: "blur(4px)", scale: 0.9 }}
-                whileInView={{ opacity: 1, rotateX: 0, y: 0, filter: "blur(0px)", scale: 1 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: delay + (wordStart + ci) * 0.03, ease: [0.215, 0.61, 0.355, 1] }}
-                style={{ display: "inline-block", transformOrigin: "top center" }}
+                initial={{ opacity: 0, y: 14, filter: "blur(3px)" }}
+                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                viewport={{ once: true, margin: "0px" }}
+                transition={{ duration: 0.45, delay: delay + (wordStart + ci) * 0.025, ease: [0.215, 0.61, 0.355, 1] }}
+                style={{ display: "inline-block" }}
               >
                 {char}
               </motion.span>
@@ -66,11 +66,11 @@ const WordReveal = ({ text, className, delay = 0 }: { text: string; className?: 
       {words.map((word, i) => (
         <motion.span
           key={i}
-          initial={{ opacity: 0, y: 18, rotateX: 30, filter: "blur(3px)" }}
-          whileInView={{ opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)" }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.45, delay: delay + i * 0.055, ease: [0.215, 0.61, 0.355, 1] }}
-          style={{ display: "inline-block", transformOrigin: "bottom center", marginRight: "0.28em" }}
+          initial={{ opacity: 0, y: 12, filter: "blur(2px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: true, margin: "0px" }}
+          transition={{ duration: 0.4, delay: delay + i * 0.045, ease: [0.215, 0.61, 0.355, 1] }}
+          style={{ display: "inline-block", marginRight: "0.28em" }}
         >
           {word}
         </motion.span>
@@ -82,11 +82,11 @@ const WordReveal = ({ text, className, delay = 0 }: { text: string; className?: 
 const SubheadReveal = ({ children, className, delay = 0 }: { children: string; className?: string; delay?: number }) => (
   <motion.span
     className={className}
-    initial={{ opacity: 0, y: 12, rotateX: 45, filter: "blur(3px)" }}
-    whileInView={{ opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)" }}
-    viewport={{ once: true, margin: "-30px" }}
+    initial={{ opacity: 0, y: 10, filter: "blur(2px)" }}
+    whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+    viewport={{ once: true, margin: "0px" }}
     transition={{ duration: 0.4, delay, ease: [0.215, 0.61, 0.355, 1] }}
-    style={{ display: "inline-block", transformOrigin: "bottom center" }}
+    style={{ display: "inline-block" }}
   >
     {children}
   </motion.span>
