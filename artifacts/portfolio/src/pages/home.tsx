@@ -6,7 +6,7 @@ import projectPhotoshop from "@assets/project_photoshop.png";
 import projectCanva from "@assets/project_canva.png";
 import projectVideo from "@assets/project_video.png";
 import { motion, useScroll, useTransform, useSpring, AnimatePresence } from "framer-motion";
-import { SiFacebook, SiWhatsapp } from "react-icons/si";
+import { SiFacebook, SiWhatsapp, SiInstagram } from "react-icons/si";
 import { ArrowRight, ExternalLink, ChevronDown, Terminal, Mail, Send, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -222,10 +222,13 @@ const Hero = () => {
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </a>
             <div className="flex items-center gap-4">
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Facebook" data-testid="link-facebook-hero">
+              <a href="https://facebook.com/shihab.ahmed.056" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Facebook" data-testid="link-facebook-hero">
                 <SiFacebook className="w-5 h-5" />
               </a>
-              <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="WhatsApp" data-testid="link-whatsapp-hero">
+              <a href="https://www.instagram.com/shihab_ahmed_03?igsh=ZDI3bzRrangzZWxn" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Instagram" data-testid="link-instagram-hero">
+                <SiInstagram className="w-5 h-5" />
+              </a>
+              <a href="https://wa.me/qr/W7L4XEHZAXLFO1" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="WhatsApp" data-testid="link-whatsapp-hero">
                 <SiWhatsapp className="w-5 h-5" />
               </a>
               <a href="#contact" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Email" data-testid="link-email-hero">
@@ -713,17 +716,27 @@ const Contact = () => {
                 </div>
               </a>
 
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group" data-testid="link-facebook-contact">
+              <a href="https://facebook.com/shihab.ahmed.056" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group" data-testid="link-facebook-contact">
                 <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                   <SiFacebook className="w-4 h-4 text-primary" />
                 </div>
                 <div>
                   <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">Facebook</p>
-                  <p className="text-foreground text-sm group-hover:text-primary transition-colors">Shihab Ahmed</p>
+                  <p className="text-foreground text-sm group-hover:text-primary transition-colors">shihab.ahmed.056</p>
                 </div>
               </a>
 
-              <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group" data-testid="link-whatsapp-contact">
+              <a href="https://www.instagram.com/shihab_ahmed_03?igsh=ZDI3bzRrangzZWxn" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group" data-testid="link-instagram-contact">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                  <SiInstagram className="w-4 h-4 text-primary" />
+                </div>
+                <div>
+                  <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">Instagram</p>
+                  <p className="text-foreground text-sm group-hover:text-primary transition-colors">@shihab_ahmed_03</p>
+                </div>
+              </a>
+
+              <a href="https://wa.me/qr/W7L4XEHZAXLFO1" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group" data-testid="link-whatsapp-contact">
                 <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                   <SiWhatsapp className="w-4 h-4 text-primary" />
                 </div>
@@ -814,8 +827,9 @@ const Footer = () => (
         Designed & Built by Shihab Ahmed © {new Date().getFullYear()}
       </p>
       <div className="flex items-center gap-6">
-        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Facebook"><SiFacebook className="w-5 h-5" /></a>
-        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="WhatsApp"><SiWhatsapp className="w-5 h-5" /></a>
+        <a href="https://facebook.com/shihab.ahmed.056" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Facebook"><SiFacebook className="w-5 h-5" /></a>
+        <a href="https://www.instagram.com/shihab_ahmed_03?igsh=ZDI3bzRrangzZWxn" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Instagram"><SiInstagram className="w-5 h-5" /></a>
+        <a href="https://wa.me/qr/W7L4XEHZAXLFO1" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="WhatsApp"><SiWhatsapp className="w-5 h-5" /></a>
         <a href="#contact" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Email"><Mail className="w-5 h-5" /></a>
       </div>
     </div>
