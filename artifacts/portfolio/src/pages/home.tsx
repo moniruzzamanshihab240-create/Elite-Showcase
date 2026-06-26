@@ -231,7 +231,7 @@ const Hero = () => {
               <a href="https://wa.me/qr/W7L4XEHZAXLFO1" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="WhatsApp" data-testid="link-whatsapp-hero">
                 <SiWhatsapp className="w-5 h-5" />
               </a>
-              <a href="#contact" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Email" data-testid="link-email-hero">
+              <a href="mailto:moniruzzamanshihab240@gmail.com" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Email" data-testid="link-email-hero">
                 <Mail className="w-5 h-5" />
               </a>
             </div>
@@ -830,7 +830,7 @@ const Footer = () => (
         <a href="https://facebook.com/shihab.ahmed.056" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Facebook"><SiFacebook className="w-5 h-5" /></a>
         <a href="https://www.instagram.com/shihab_ahmed_03?igsh=ZDI3bzRrangzZWxn" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Instagram"><SiInstagram className="w-5 h-5" /></a>
         <a href="https://wa.me/qr/W7L4XEHZAXLFO1" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="WhatsApp"><SiWhatsapp className="w-5 h-5" /></a>
-        <a href="#contact" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Email"><Mail className="w-5 h-5" /></a>
+        <a href="mailto:moniruzzamanshihab240@gmail.com" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Email"><Mail className="w-5 h-5" /></a>
       </div>
     </div>
   </footer>
