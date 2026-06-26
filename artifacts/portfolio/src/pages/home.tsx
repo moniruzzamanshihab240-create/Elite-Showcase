@@ -176,21 +176,21 @@ const Hero = () => {
       
       <motion.div 
         style={{ y: y1, opacity }}
-        className="container mx-auto px-6 z-10 flex flex-col md:flex-row items-center justify-between gap-12 md:gap-8 pt-20"
+        className="container mx-auto px-4 sm:px-6 z-10 flex flex-col md:flex-row items-center justify-between gap-8 md:gap-8 pt-24 md:pt-20 pb-12 md:pb-0"
       >
         {/* Text side */}
-        <div className="flex flex-col items-start flex-1">
+        <div className="flex flex-col items-start flex-1 w-full">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="flex items-center gap-3 mb-6"
+            className="flex items-center gap-3 mb-5 md:mb-6"
           >
-            <Terminal className="w-5 h-5 text-primary" />
-            <span className="font-mono text-primary tracking-wider uppercase text-sm">System initialized</span>
+            <Terminal className="w-4 h-4 md:w-5 md:h-5 text-primary" />
+            <span className="font-mono text-primary tracking-wider uppercase text-xs md:text-sm">System initialized</span>
           </motion.div>
 
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-light tracking-tighter mb-6">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-tighter mb-5 md:mb-6">
             <Text3D text="Shihab Ahmed" delay={0.3} />
             <motion.span
               initial={{ opacity: 0, scale: 0, rotateZ: -30 }}
@@ -204,7 +204,7 @@ const Hero = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.3, delay: 0.6 }}
-            className="text-lg md:text-2xl text-muted-foreground font-light max-w-lg leading-relaxed mb-10"
+            className="text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground font-light max-w-full md:max-w-lg leading-relaxed mb-8 md:mb-10"
           >
             <WordReveal text="Frontend Web Developer crafting precise, human-centric digital experiences with clean code and intuitive interfaces." delay={0.7} />
           </motion.p>
@@ -213,7 +213,7 @@ const Hero = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.8 }}
-            className="flex items-center gap-8"
+            className="flex items-center gap-6 md:gap-8"
           >
             <a href="#projects" className="group flex items-center gap-3 text-sm font-mono hover:text-primary transition-colors" data-testid="link-view-work">
               <span className="relative">
@@ -251,7 +251,7 @@ const Hero = () => {
           <motion.div
             animate={{ y: [0, -14, 0], rotateZ: [0, 0.8, 0, -0.8, 0] }}
             transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
-            className="relative w-64 h-80 md:w-80 md:h-[420px] rounded-3xl overflow-hidden border border-primary/20"
+            className="relative w-52 h-64 sm:w-64 sm:h-80 md:w-80 md:h-[420px] rounded-3xl overflow-hidden border border-primary/20"
             style={{ boxShadow: "0 0 40px rgba(245,158,11,0.15), 0 20px 60px rgba(0,0,0,0.5)" }}
           >
             <img
@@ -292,12 +292,12 @@ const Hero = () => {
 
 const About = () => {
   return (
-    <section id="about" className="py-32 relative overflow-hidden">
+    <section id="about" className="py-16 md:py-32 relative overflow-hidden">
       <SectionScene />
       <div className="container mx-auto px-6 max-w-5xl relative z-10">
         <SectionHeading index="01.">About</SectionHeading>
         
-        <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-center">
+        <div className="grid md:grid-cols-2 gap-10 md:gap-24 items-center">
           <div className="space-y-6 text-lg text-muted-foreground font-light leading-relaxed">
             <p>
               <WordReveal text="I'm a Frontend Web Developer passionate about building beautiful, responsive, and user-friendly interfaces. I focus on writing clean, maintainable code that creates seamless digital experiences." delay={0} />
@@ -344,7 +344,7 @@ const About = () => {
               <motion.div
                 animate={{ y: [0, -12, 0], rotateZ: [0, -0.6, 0, 0.6, 0] }}
                 transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
-                className="relative w-72 h-80 md:w-80 md:h-96 rounded-2xl overflow-hidden border border-primary/20"
+                className="relative w-64 h-72 sm:w-72 sm:h-80 md:w-80 md:h-96 rounded-2xl overflow-hidden border border-primary/20"
                 style={{ boxShadow: "0 0 35px rgba(245,158,11,0.12), 0 20px 50px rgba(0,0,0,0.4)" }}
               >
                 <img
@@ -393,7 +393,7 @@ const Experience = () => {
   ];
 
   return (
-    <section id="experience" className="py-32 relative">
+    <section id="experience" className="py-16 md:py-32 relative">
       <div className="container mx-auto px-6 max-w-4xl">
         <SectionHeading index="02.">Experience</SectionHeading>
         
@@ -416,7 +416,7 @@ const Experience = () => {
               <div className="grid md:grid-cols-[200px_1fr] gap-4 md:gap-12 items-baseline mb-4">
                 <SubheadReveal className="font-mono text-sm text-muted-foreground" delay={i * 0.05}>{exp.period}</SubheadReveal>
                 <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
-                  <h3 className="text-2xl text-foreground font-medium">
+                  <h3 className="text-xl md:text-2xl text-foreground font-medium">
                     <ScrollText3D text={exp.role} delay={0.05 + i * 0.05} />
                   </h3>
                   <span className="text-primary hidden md:inline">/</span>
@@ -464,11 +464,11 @@ const Projects = () => {
   ];
 
   return (
-    <section id="projects" className="py-32 relative">
-      <div className="container mx-auto px-6 max-w-6xl">
+    <section id="projects" className="py-16 md:py-32 relative">
+      <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
         <SectionHeading index="03.">Selected Works</SectionHeading>
         
-        <div className="space-y-32">
+        <div className="space-y-16 md:space-y-32">
           {projects.map((project, i) => (
             <motion.div 
               key={i}
@@ -511,7 +511,7 @@ const Projects = () => {
               </div>
               
               <div className="w-full md:w-2/5 space-y-6">
-                <h3 className="text-3xl md:text-4xl text-foreground font-light">
+                <h3 className="text-2xl sm:text-3xl md:text-4xl text-foreground font-light">
                   <ScrollText3D text={project.title} delay={0.05} />
                 </h3>
                 <p className="text-muted-foreground font-light leading-relaxed">
@@ -552,7 +552,7 @@ const Education = () => {
   ];
 
   return (
-    <section id="education" className="py-32 relative overflow-hidden">
+    <section id="education" className="py-16 md:py-32 relative overflow-hidden">
       <SectionScene />
       <div className="absolute inset-0 bg-primary/5 skew-y-3 transform origin-bottom-left z-0" />
       <div className="container mx-auto px-6 max-w-5xl relative z-10">
@@ -567,7 +567,7 @@ const Education = () => {
             className="relative group"
           >
             <div className="absolute inset-0 bg-primary/20 translate-x-3 translate-y-3 rounded-2xl transition-transform group-hover:translate-x-1 group-hover:translate-y-1" />
-            <div className="relative bg-card border border-border rounded-2xl p-8 space-y-6">
+            <div className="relative bg-card border border-border rounded-2xl p-5 sm:p-8 space-y-6">
               {/* Institute badge */}
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-xl bg-white border border-primary/20 flex items-center justify-center flex-shrink-0 overflow-hidden p-1">
@@ -689,12 +689,12 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-32 relative">
+    <section id="contact" className="py-16 md:py-32 relative">
       <div className="absolute inset-0 bg-primary/3 skew-y-2 transform origin-top-right z-0" />
-      <div className="container mx-auto px-6 max-w-5xl relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 max-w-5xl relative z-10">
         <SectionHeading index="05.">Get In Touch</SectionHeading>
 
-        <div className="grid md:grid-cols-2 gap-16 items-start">
+        <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-start">
           {/* Left: info */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -713,7 +713,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">Email</p>
-                  <p className="text-foreground text-sm group-hover:text-primary transition-colors">moniruzzamanshihab240@gmail.com</p>
+                  <p className="text-foreground text-sm group-hover:text-primary transition-colors break-all">moniruzzamanshihab240@gmail.com</p>
                 </div>
               </a>
 
