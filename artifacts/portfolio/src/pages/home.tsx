@@ -5,6 +5,7 @@ import heroPhoto from "@assets/shihab2_1777614403149.jpg";
 import projectPhotoshop from "@assets/project_photoshop.png";
 import projectCanva from "@assets/project_canva.png";
 import projectVideo from "@assets/project_video.png";
+import boguraLogo from "@assets/bogura-polytechnic-institute-logo-png_seeklogo-440788_1782495059554.png";
 import { motion, useScroll, useTransform, useSpring, AnimatePresence } from "framer-motion";
 import { SiFacebook, SiWhatsapp, SiInstagram } from "react-icons/si";
 import { ArrowRight, ExternalLink, ChevronDown, Terminal, Mail, Send, Menu, X } from "lucide-react";
@@ -569,8 +570,8 @@ const Education = () => {
             <div className="relative bg-card border border-border rounded-2xl p-8 space-y-6">
               {/* Institute badge */}
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center flex-shrink-0">
-                  <Terminal className="w-5 h-5 text-primary" />
+                <div className="w-12 h-12 rounded-xl bg-white border border-primary/20 flex items-center justify-center flex-shrink-0 overflow-hidden p-1">
+                  <img src={boguraLogo} alt="Bogura Polytechnic Institute" className="w-full h-full object-contain" />
                 </div>
                 <div>
                   <SubheadReveal className="font-mono text-xs text-primary uppercase tracking-widest" delay={0.05}>Institute</SubheadReveal>
